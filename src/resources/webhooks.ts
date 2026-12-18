@@ -14,6 +14,7 @@ export type WebhookEventName =
   | 'call.agent_answered'
   | 'call.ended'
   | 'call.recording.ready'
+  | 'call.voicemail.received'
   | 'call.transcription.completed'
   | 'call.transcription.summary'
   | 'contact.created'

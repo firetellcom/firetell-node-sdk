@@ -7,10 +7,14 @@ import { BaseResource } from './base.js';
 
 export type RecordingSortField = 'created_at' | 'size_bytes' | 'duration';
 
+/** `recording` = call recording, `voicemail` = message left by the caller. */
+export type RecordingType = 'recording' | 'voicemail';
+
 export interface Recording {
   id: string;
   workspace_id: string;
   call_id: string;
+  type?: RecordingType;
   index: number;
   start_time?: string;
   end_time?: string;
@@ -26,6 +30,8 @@ export interface Recording {
 
 export interface ListRecordingsParams extends Omit<PaginationParams, 'sort_field'> {
   call_id?: string;
+  /** Only call recordings or only voicemail messages. */
+  type?: RecordingType;
   /** Filter recordings created on or after this ISO 8601 date. */
   from?: string;
   /** Filter recordings created on or before this ISO 8601 date. */

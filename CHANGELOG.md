@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.2.0] - 2026-12-08
+
+### Added
+- `call.voicemail.received` in `WebhookEventName`: sent when a caller leaves a voicemail message, with the message URL (`data.url`, presigned, valid for 2 hours), duration and the caller (`data.from`).
+- `type?: 'recording' | 'voicemail'` on `Recording` and `CallRecordingItem`, and a `type` filter on `recordings.list()` to list only voicemail messages (or only call recordings).
+- `has_voicemail?: boolean` on calls.
+
+### Changed
+- `SDK_VERSION` is now `1.2.0`.
+
 ## [1.1.0] - 2026-12-06
 
 ### Added
