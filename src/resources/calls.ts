@@ -65,6 +65,8 @@ export interface CallRecord {
   hangup_code?: number | null;
   hangup_source?: string | null;
   recording?: string | null;
+  /** True when the caller left a voicemail message on this call. */
+  has_voicemail?: boolean;
   transcription?: string | null;
   sentiment?: CallSentiment | null;
   summary?: string | null;
@@ -129,6 +131,8 @@ export interface CallEvent {
 export interface CallRecordingItem {
   index: number;
   id: string;
+  /** `recording` = call recording, `voicemail` = message left by the caller. */
+  type?: 'recording' | 'voicemail';
   start_time?: string;
   end_time?: string;
   duration?: number;

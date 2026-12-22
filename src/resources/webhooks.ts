@@ -9,9 +9,12 @@ import { BaseResource } from './base.js';
 
 export type WebhookEventName =
   | 'call.created'
+  | 'call.ringing'
   | 'call.answered'
+  | 'call.agent_answered'
   | 'call.ended'
   | 'call.recording.ready'
+  | 'call.voicemail.received'
   | 'call.transcription.completed'
   | 'call.transcription.summary'
   | 'contact.created'
